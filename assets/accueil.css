@@ -1,0 +1,495 @@
+@font-face {
+  font-family: "Century Italic";
+  src: url("/assets/fonts/schola-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+.accueil {
+  --ink: #171619;
+  --muted: #48454a;
+  --purple: #58356b;
+  --deep: #34203f;
+  --line: #c9c6c9;
+  --night: #101012;
+  --gutter: clamp(1.25rem, 5vw, 5.75rem);
+  --section-space: clamp(2.9rem, 5.2vw, 6rem);
+  --tone-edge: clamp(1.65rem, 6svh, 4.5rem);
+  background: white;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+.accueil .spread, .cabinet-footer .footer-inner {
+  width: min(100%, 98rem);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.accueil em {font: italic 400 1em/1 "Century Italic", Georgia, serif; letter-spacing: -.06em;}
+.accueil .line {display: block;}
+.accueil .masthead {padding: .82rem var(--gutter); border-color: #dbd8db;}
+.accueil .brand {align-items: baseline; gap: .45rem;}
+.accueil .brand strong {font: 400 2.45rem/.95 Dossier, Georgia, serif; letter-spacing: -.12em;}
+.accueil .brand strong span {color: var(--purple);}
+.accueil .brand > span {font-weight: 400; font-size: 1.22rem; letter-spacing: -.04em;}
+.accueil .button {background: var(--ink); border-color: var(--ink); font-weight: 400; padding: .68rem 1.1rem;}
+.accueil .mast-contact-short, .accueil .mobile-booking-bar {display: none;}
+.accueil .button:hover {background: var(--purple); border-color: var(--purple);}
+.accueil .menu-button {border: none; text-decoration: underline; text-underline-offset: .24rem;}
+.accueil #contenu {position: relative; isolation: isolate;}
+.page-tone {display: none;}
+.accueil [data-tone] {position: relative; isolation: isolate;}
+.accueil [data-tone="light"] {background: white;}
+.accueil [data-tone="dark"] {background: var(--night); color: white;}
+.accueil .method {scroll-margin-top: 0;}
+html:has(.accueil) {scroll-padding-top: 0;}
+.accueil .opening-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.26fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(1.5rem, 5.3vw, 6rem);
+  padding-block: clamp(2.8rem, 5.5vw, 6rem) var(--section-space);
+}
+.accueil .location {color: var(--purple); font-size: 1rem; margin-bottom: clamp(1.75rem, 4.7vh, 3.75rem);}
+.accueil .opening h1, .accueil .display {
+  font-family: Conseil, Arial, sans-serif;
+  font-size: clamp(3rem, 6.85vw, 6.8rem);
+  font-weight: 400;
+  line-height: .96;
+  letter-spacing: -.057em;
+}
+.accueil .opening-copy .preface {
+  display: block;
+  font: 400 clamp(1.07rem, 1.5vw, 1.45rem)/1.3 var(--body);
+  letter-spacing: -.022em;
+  margin-bottom: .7rem;
+}
+.accueil .opening h1 em {color: var(--purple); padding-bottom: .06em;}
+.accueil .opening h1 .opening-emphasis {font-size: .83em;}
+.accueil .opening-intro {max-width: 46ch; margin-top: clamp(1.2rem, 2.6vh, 2rem); font-size: clamp(1.06rem, 1.38vw, 1.26rem);}
+.accueil .reading-link, .accueil .cas-carte .lien {
+  display: inline-block;
+  color: var(--purple);
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: .32em;
+  text-decoration-thickness: 1px;
+}
+.accueil .reading-link:hover, .accueil .cas-carte:hover .lien {text-decoration-thickness: 2px;}
+.accueil .opening .reading-link {margin-top: 1.15rem;}
+.accueil .diptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(.55rem, 1.15vw, 1.3rem);
+}
+.accueil .diptych a {text-decoration: none; min-width: 0;}
+.accueil .diptych a:nth-child(2) {margin-top: clamp(3rem, 6.4vw, 7rem);}
+.accueil .diptych img {width: 100%; aspect-ratio: 3 / 4.35; object-fit: cover; object-position: 50% 25%; filter: grayscale(1);}
+.accueil .diptych figcaption {padding-block: .6rem; font-size: clamp(.875rem, 1.12vw, 1.04rem); line-height: 1.25;}
+.accueil .diptych a:hover figcaption {text-decoration: underline; text-underline-offset: .2em;}
+
+.accueil .method-grid {
+  padding-block: var(--section-space);
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(2.4rem, 6.6vw, 7.4rem);
+}
+.accueil .display {font-size: clamp(3.2rem, 6.3vw, 6.4rem);}
+.accueil .method-heading em {color: #e6d9eb;}
+.accueil [data-stretch] {display: inline-block; transform-origin: left center;}
+.accueil .method-heading p {margin-top: 1.9rem; max-width: 36ch; color: #edeaed; font-size: clamp(1.08rem, 1.45vw, 1.35rem);}
+.accueil .method-steps {margin: 0; padding: 0; list-style: none; counter-reset: step;}
+.accueil .method-steps li {counter-increment: step; display: grid; grid-template-columns: 2.8rem minmax(0, 1fr); column-gap: .35rem; padding: 1.15rem 0 1.35rem; border-top: 1px solid #676368;}
+.accueil .method-steps li:last-child {border-bottom: 1px solid #676368;}
+.accueil .method-steps li::before {content: counter(step, decimal-leading-zero); font-size: .95rem; font-variant-numeric: tabular-nums; align-self: baseline; color: #d3bddb;}
+.accueil .method-steps h3 {font: 400 clamp(1.48rem, 2.15vw, 2.2rem)/1.1 var(--body); letter-spacing: -.045em;}
+.accueil .method-steps p {grid-column: 2; margin-top: .35rem; font-size: 1.0625rem; color: #edeaed;}
+
+.accueil .evidence > .spread {padding-block: var(--section-space);}
+.accueil .evidence-heading {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2.4rem, 6.6vw, 7.4rem); margin-bottom: clamp(1.8rem, 4.5vw, 4.5rem);}
+.accueil .evidence-heading em {color: var(--purple);}
+.accueil .evidence-heading p {font-size: clamp(1.19rem, 1.75vw, 1.68rem); line-height: 1.34; max-width: 38ch;}
+.accueil .cartes-cas {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 3.5vw, 4rem);}
+.accueil .cas-carte {border: 0; border-top: 1px solid #746a79; background: none; padding: .95rem 0 0; gap: 1rem;}
+.accueil .cas-carte .secteur {font-size: .925rem; font-weight: 400;}
+.accueil .cas-carte blockquote {font: 400 clamp(1.5rem, 2.25vw, 2.2rem)/1.14 var(--heading); letter-spacing: -.035em;}
+.accueil .cas-carte p {color: var(--muted);}
+.accueil .cas-carte .lien {padding-top: .25rem;}
+.accueil .cas-carte:hover {border-color: var(--purple);}
+.accueil [data-tone="dark"] {
+  --violet-on-dark: #dfc5f2;
+  --body-on-dark: #eee9ef;
+  --rule-on-dark: #68636d;
+}
+.accueil .practical em, .accueil .practical .reading-link {color: var(--violet-on-dark);}
+.accueil .mission-finder {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: var(--section-space) clamp(2rem, 3.8vw, 4rem);
+}
+.accueil .finder-heading .reading-link {margin-top: 1.6rem;}
+.accueil .mission-choices, .accueil .mission-links {list-style: none; padding: 0; margin: 0;}
+.accueil .mission-choices > li {
+  border-top: 1px solid var(--rule-on-dark);
+  padding-block: 1.15rem 1.4rem;
+  display: grid; align-items: baseline;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: .6rem clamp(1rem, 2.2vw, 2.4rem);
+}
+.accueil .mission-choices h3 {font: 400 clamp(1.35rem, 1.75vw, 1.83rem)/1.12 var(--body); letter-spacing: -.035em;}
+.accueil .mission-choices p {color: var(--body-on-dark); max-width: 46ch;}
+.accueil .mission-links {margin-top: .65rem; display: flex; flex-wrap: wrap; gap: .3rem 1.15rem;}
+.accueil .mission-links a {color: var(--violet-on-dark); font-size: 1rem; text-underline-offset: .23em;}
+.accueil .workbook {padding-bottom: clamp(2.25rem, 4.5vw, 4.5rem);}
+.accueil .workbook-heading {border-top: 1px solid var(--rule-on-dark); padding-block: clamp(2rem, 3.6vw, 3.75rem) clamp(1.5rem, 3vw, 3rem);}
+.accueil .workbook .display {max-width: 20ch; text-wrap: balance;}
+.accueil .resource-picks {list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem);}
+.accueil .resource-picks li {display: flex; flex-direction: column; align-items: flex-start; border-top: 1px solid var(--rule-on-dark); padding-block: clamp(1.15rem, 2vw, 1.9rem);}
+.accueil .resource-picks a:first-child {margin-bottom: 1.15rem; text-decoration: none;}
+.accueil .resource-picks a span {display: block; color: var(--violet-on-dark); margin-bottom: .65rem; font-size: 1rem;}
+.accueil .resource-picks strong {display: block; max-width: 29ch; font: 400 clamp(1.5rem, 2.45vw, 2.5rem)/1.13 var(--body); letter-spacing: -.032em;}
+.accueil .resource-picks a:is(:hover, :focus-visible) strong {text-decoration: underline; text-underline-offset: .15em; text-decoration-thickness: 1px;}
+.accueil .resource-picks .resource-secondary {margin-top: auto;}
+.accueil .booking {padding-block: clamp(1.7rem, 3.2vw, 3.1rem);}
+.accueil .booking-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 23rem);
+  align-items: center;
+  gap: clamp(1.25rem, 5vw, 4.5rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: clamp(1.05rem, 3.5vw, 2.8rem);
+  background: #f0e9f4;
+  border-top: 1px solid #d5c6db;
+}
+.accueil .booking h2 {max-width: 20ch; font-size: clamp(2.2rem, 4.3vw, 4.2rem); line-height: 1.03;}
+.accueil .booking h2 em {color: var(--purple); line-height: 1.12;}
+.accueil .booking-intro > p {margin-top: .75rem; max-width: 55ch; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.45;}
+.accueil .booking-calendar {padding: clamp(.55rem, 2vw, 1.15rem); background: white; border: 1px solid #d5c6db; border-radius: .55rem;}
+.accueil .booking-calendar h3 {font: 400 1.28rem/1.2 var(--body); letter-spacing: -.025em;}
+.accueil .booking-calendar-intro p {margin-top: .25rem; font-size: .82rem; color: var(--muted);}
+.accueil .booking-month {display: grid; grid-template-columns: 2rem 1fr 2rem; align-items: center; margin-block: .8rem .35rem; text-align: center;}
+.accueil .booking-month strong {font-weight: 600; text-transform: capitalize; font-size: .98rem;}
+.accueil .booking-calendar button {border: 0; border-radius: .28rem; background: #f2ecf6; color: var(--purple); font: inherit; padding: 0; cursor: pointer;}
+.accueil .booking-month button {min-height: 2rem; font-size: 1.35rem; line-height: 1;}
+.accueil .booking-calendar button[aria-disabled="true"] {background: #f7f6f7; color: #77727a; cursor: default;}
+.accueil .booking-days {display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .16rem; text-align: center; font-size: .9rem;}
+.accueil .booking-days > span {display: grid; align-items: center; min-height: 1.95rem; color: #68616c;}
+.accueil .booking-days abbr {text-decoration: none; font-size: .74rem;}
+.accueil .booking-days button {min-height: 2.05rem;}
+.accueil .booking-calendar button:not([aria-disabled="true"]):hover {background: #e5d7ee;}
+.accueil .booking-calendar button[aria-pressed="true"], .accueil .booking-calendar button[aria-pressed="true"]:hover {background: var(--purple); color: white;}
+.accueil .booking-times {margin-top: .65rem; padding-top: .55rem; border-top: 1px solid #ded5e3;}
+.accueil .booking-times p, .accueil .booking-status {font-size: .86rem; line-height: 1.38;}
+.accueil .booking-slots {display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .45rem;}
+.accueil .booking-slots:empty, .accueil .booking-status:empty {display: none;}
+.accueil .booking-slots button {min-height: 2.05rem; padding-inline: .62rem; font-size: .86rem;}
+.accueil .booking-status {margin-top: .5rem; color: var(--purple);}
+.cession {
+  --tone-edge: clamp(1.15rem, 3.2svh, 2.7rem);
+  --cession-rail: clamp(10.5rem, 17vw, 14rem);
+  --cession-gap: clamp(1.5rem, 4vw, 4.5rem);
+  --cession-space: clamp(2.65rem, 4.5vw, 4rem);
+}
+.cession .cession-hero, .cession .cession-layout, .cession .cession-toc-rail > .spread {max-width: 84rem;}
+.cession .cession-hero {
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr);
+  column-gap: var(--cession-gap);
+  padding-block: clamp(1.7rem, 4.1vw, 4rem) var(--cession-space);
+}
+.cession .cession-breadcrumb {display: flex; flex-wrap: wrap; gap: .35rem .55rem; margin-bottom: clamp(1rem, 2.7vw, 2.1rem); color: var(--muted); font-size: .9rem;}
+.cession .opening h1 {font-size: clamp(2.8rem, 5.85vw, 6.1rem); line-height: 1.02;}
+.cession .opening h1 em {display: block; font-size: .93em;}
+.cession .opening-intro {max-width: 52ch; margin-top: 1.05rem;}
+.cession .cession-essential {padding: clamp(1rem, 2.25vw, 1.85rem); background: #f0e9f4; border-top: 1px solid #d5c6db;}
+.cession .cession-essential h2 {font: 400 clamp(1.3rem, 2.2vw, 1.75rem)/1.2 var(--body); color: var(--purple);}
+.cession .cession-essential ul {margin: .7rem 0 .95rem; padding-left: 1.05rem; font-size: 1rem; line-height: 1.55;}
+.cession .cession-essential li + li {margin-top: .65rem;}
+.cession .cession-essential li::marker {color: var(--purple);}
+.cession .cession-expert {
+  display: grid;
+  grid-template-columns: clamp(5.1rem, 8.5vw, 7.25rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(.7rem, 1.4vw, 1.15rem);
+  margin: 1rem 0 .85rem;
+  padding-top: 1rem;
+  border-top: 1px solid #d5c6db;
+}
+.cession .cession-expert img {width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 24%; filter: grayscale(1);}
+.cession .cession-expert a {font-size: 1.12rem; text-decoration-thickness: 1px; text-underline-offset: .19em;}
+.cession .cession-expert-copy {font-size: .94rem; line-height: 1.4; color: var(--muted);}
+.cession .cession-expert-copy p + p {margin-top: .24rem;}
+.cession .cession-expert-role {color: var(--purple);}
+.cession .cession-essential .button {width: 100%; margin-top: .22rem;}
+
+.cession .cession-flow {position: relative;}
+.cession .cession-toc-rail {position: absolute; inset: 0; z-index: 1; pointer-events: none;}
+.cession .cession-toc-rail > .spread {height: 100%; padding-block: var(--cession-space);}
+.cession .cession-toc {position: sticky; top: 1rem; width: var(--cession-rail); pointer-events: auto; background: #f5f0f7; border-top: 2px solid #a48ab1; color: var(--ink);}
+.cession .cession-toc summary {display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .8rem 1rem; font-size: .94rem;}
+.cession .cession-toc ol {margin: 0; padding: 0 0 .65rem; list-style: none;}
+.cession .cession-toc a {display: grid; grid-template-columns: 1.5rem 1fr; gap: .45rem; padding: .44rem .95rem; color: var(--muted); font-size: .92rem; line-height: 1.35; text-decoration: none; border-inline-start: 2px solid transparent;}
+.cession .cession-toc a span {color: var(--purple); font-variant-numeric: tabular-nums;}
+.cession .cession-toc a:is(:hover, [aria-current]) {color: var(--ink); background: #ece1f0; border-inline-start-color: var(--purple);}
+.cession .cession-layout {padding-block: var(--cession-space); padding-inline-start: calc(var(--gutter) + var(--cession-rail) + var(--cession-gap));}
+.cession .cession-article {max-width: 80ch; min-width: 0; line-height: 1.67; overflow-wrap: break-word;}
+.cession .cession-introduction {font-size: clamp(1.0625rem, 1.6vw, 1.18rem); line-height: 1.67;}
+.cession .cession-introduction p, .cession .cession-chapter > p, .cession .cession-tab-panel > p, .cession .cession-fold > div > p {max-width: 72ch;}
+.cession .cession-introduction p + p {margin-top: 1.08rem;}
+.cession .cession-chapter {scroll-margin-top: 1.15rem;}
+.cession .cession-chapter + .cession-chapter, .cession .cession-introduction + .cession-chapter {margin-top: clamp(2rem, 4vw, 3.25rem); padding-top: clamp(1.5rem, 3vw, 2.4rem); border-top: 1px solid var(--chapter-rule, var(--line));}
+.cession .cession-chapter-heading {margin-bottom: clamp(1.25rem, 2.4vw, 1.65rem);}
+.cession .cession-number {display: grid; place-items: center; width: 2.2rem; height: 2.2rem; margin-bottom: .67rem; background: var(--chapter-number, var(--purple)); color: var(--chapter-number-ink, white); font-size: .92rem; font-variant-numeric: tabular-nums;}
+.cession .cession-chapter h2 {font: 400 clamp(1.95rem, 4vw, 3.65rem)/1.12 var(--body); letter-spacing: -.05em; text-wrap: balance;}
+.cession .cession-chapter h2 em {color: var(--chapter-accent, var(--purple));}
+.cession .cession-chapter :is(h3, h4) {font: 400 clamp(1.2rem, 2vw, 1.47rem)/1.27 var(--body);}
+.cession .cession-chapter :is(p, ul) {margin-top: .9rem;}
+.cession .cession-chapter p + p {margin-top: 1.06rem;}
+.cession .cession-chapter li + li {margin-top: .48rem;}
+.cession .cession-chapter p + :is(h3,h4) {margin-top: 1.5rem;}
+.cession .cession-chapter ul {padding-inline-start: 1.2rem;}
+.cession .cession-chapter a {color: var(--chapter-accent, var(--purple)); text-underline-offset: .22em; text-decoration-thickness: 1px;}
+.cession .cession-band[data-tone="dark"] {
+  --chapter-rule: #716877;
+  --chapter-accent: var(--violet-on-dark);
+  --chapter-number: #e4d1f0;
+  --chapter-number-ink: #271831;
+  --chapter-panel: #231e29;
+  --chapter-muted: #eee9ef;
+}
+.cession .cession-band[data-tone="dark"] :focus-visible {outline-color: var(--violet-on-dark);}
+.cession .cession-quote {border-inline-start: 2px solid var(--chapter-accent, var(--purple)); padding: .35rem 0 .35rem clamp(1rem, 2.8vw, 1.6rem); margin-bottom: 1.4rem;}
+.cession .cession-quote blockquote {font: 400 clamp(1.3rem, 2.4vw, 1.95rem)/1.34 var(--heading);}
+.cession .cession-quote figcaption {margin-top: .55rem; color: var(--chapter-accent, var(--purple)); font-size: .9rem;}
+.cession .cession-reasons {margin-block: 1.65rem 0; border-bottom: 1px solid var(--chapter-rule, var(--line));}
+.cession .cession-reasons > .cession-fold {margin-top: 0;}
+.cession .cession-reasons > .cession-fold > summary h3 {font: inherit; color: inherit; margin: 0;}
+.cession .cession-reasons > .cession-fold > summary {color: var(--chapter-accent, var(--purple));}
+.cession .cession-reasons > .cession-fold > summary:hover {color: inherit;}
+.cession .cession-reasons > .cession-fold > div > p:first-child {margin-top: 0;}
+.cession .cession-reasons p {color: var(--chapter-muted, var(--muted));}
+.cession .cession-chapter .schema {margin-top: 2rem;}
+.cession .cession-chapter .schema-phases {gap: clamp(1.2rem, 2.5vw, 1.7rem);}
+.cession .cession-chapter .schema-phases .phase {padding: .9rem 0 .25rem; background: transparent; border: 0; border-top: 1px solid var(--chapter-accent, var(--purple));}
+.cession .cession-chapter .schema-phases ul {font-size: 1rem; line-height: 1.58; margin-top: .45rem;}
+.cession .cession-chapter .schema-phases .quand {margin-top: .25rem; color: var(--chapter-accent, var(--purple));}
+.cession .cession-chapter .schema figcaption {margin-top: 1rem; color: var(--chapter-muted, var(--muted)); font-size: .96rem;}
+
+.cession .cession-tabs, .cession .cession-faq {margin-top: 1rem;}
+.cession .cession-tab-controls:not([hidden]) {display: flex; flex-wrap: wrap; gap: .3rem; padding-bottom: .45rem; border-bottom: 1px solid var(--line);}
+.cession .cession-tab-controls button {border: 0; min-height: 2.75rem; padding: .65rem .85rem; background: transparent; color: var(--purple); text-align: left; font-size: .96rem;}
+.cession .cession-tab-controls button:hover {background: #f0e9f4;}
+.cession .cession-tab-controls button[aria-selected="true"] {background: var(--purple); color: white;}
+.cession .cession-tab-panel {padding-top: 1.3rem;}
+.cession .cession-tab-panel ol {margin: 1rem 0 1.3rem; padding-inline-start: 1.4rem;}
+.cession .cession-tab-panel ol li + li {margin-top: .55rem;}
+.cession .cession-tab-panel > h3 + h4 {margin-top: .5rem;}
+.cession .cession-tabs.is-ready .cession-tab-panel > h3 {display: none;}
+.cession .cession-feature {margin-top: 1.65rem; padding: .35rem 0 .35rem clamp(1rem, 2.4vw, 1.5rem); border-inline-start: 2px solid #bca7ca;}
+.cession .cession-feature h3 {color: var(--purple);}
+.cession .cession-feature li + li {margin-top: .55rem;}
+.cession .cession-fold, .cession .cession-faq details {border-top: 1px solid var(--chapter-rule, var(--line));}
+.cession .cession-fold {margin-top: 1.35rem;}
+.cession .cession-fold + .cession-fold {margin-top: 0;}
+.cession .cession-faq {border-bottom: 1px solid var(--chapter-rule, var(--line));}
+.cession :is(.cession-fold, .cession-faq details) > summary {position: relative; display: block; padding: 1.05rem 2rem 1.05rem 0; font-size: clamp(1.05rem, 1.65vw, 1.2rem); line-height: 1.36; cursor: pointer;}
+.cession :is(.cession-fold, .cession-faq details) > summary::after {content: "+"; position: absolute; inset: 1.05rem 0 auto auto; width: 1rem; height: auto; margin: 0; border: 0; transform: none; color: var(--chapter-accent, var(--purple));}
+.cession :is(.cession-fold, .cession-faq details)[open] > summary::after {content: "−";}
+.cession :is(.cession-fold, .cession-faq details) > summary:hover {color: var(--chapter-accent, var(--purple));}
+.cession .cession-fold summary small {display: block; margin-top: .18rem; color: var(--chapter-muted, var(--muted)); font-size: .83rem;}
+.cession .cession-fold > div {padding-bottom: 1.35rem;}
+.cession .cession-faq p {max-width: 65ch; margin: 0 1.15rem 1.15rem 0; color: var(--chapter-muted, var(--muted));}
+.cession .cession-faq p + p {margin-top: .85rem;}
+.cession .contact-paper {border-top: 1px solid var(--line);}
+.cabinet-footer {
+  --footer-paper: #f5f1f6;
+  --footer-line: #d3cad6;
+  --footer-ink: #241d27;
+  --footer-accent: #58356b;
+  background: var(--footer-paper);
+  color: var(--footer-ink);
+  border-top: 1px solid var(--footer-line);
+  padding: 0;
+}
+.cabinet-footer .footer-inner {
+  align-items: start;
+  padding-block: clamp(1.65rem, 3.4vw, 3.4rem) 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .66fr) minmax(0, 1.5fr);
+  gap: 1.7rem clamp(1.3rem, 4.8vw, 5rem);
+}
+.cabinet-footer .footer-identity p {margin-top: .7rem; color: #48404a;}
+.cabinet-footer h2, .cabinet-footer h3 {font: 700 1rem/1.35 var(--body); letter-spacing: 0;}
+.cabinet-footer nav {display: block;}
+.cabinet-footer ul {list-style: none; margin: .75rem 0 0; padding: 0;}
+.cabinet-footer nav li + li {margin-top: .18rem;}
+.cabinet-footer .footer-contact ul {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem 1.1rem;}
+.cabinet-footer .footer-contact li {display: grid; min-width: 0; gap: .25rem; grid-row: span 4; grid-template-rows: subgrid;}
+.cabinet-footer .footer-contact a {color: var(--footer-accent); white-space: nowrap;}
+.cabinet-footer .footer-contact .contact-email {white-space: normal; overflow-wrap: anywhere; font-size: .95rem;}
+.cabinet-footer a {text-decoration-thickness: 1px; text-underline-offset: .25em;}
+.cabinet-footer a:hover {text-decoration-thickness: 2px;}
+.cabinet-footer .contact-social {font-size: .95rem;}
+.cabinet-footer .legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.35rem;
+  border-top: 1px solid var(--footer-line);
+  padding-top: .8rem;
+  font-size: .875rem;
+}
+
+@media (min-width: 781px) and (max-width: 1100px) {
+  .accueil .mission-choices > li {grid-template-columns: 1fr;}
+}
+@media (max-width: 780px) {
+  .accueil {
+    --section-space: clamp(2.35rem, 7.5vw, 3.5rem);
+    --booking-bar-height: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+    --mobile-header-height: 4.25rem;
+    padding-bottom: var(--booking-bar-height);
+  }
+  .accueil .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--mobile-header-height);
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: .65rem;
+    background: #fff;
+  }
+  .accueil .mast-contact {display: none;}
+  .accueil .menu-button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font-size: 0;
+    line-height: 0;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .accueil .menu-button::before,
+  .accueil .menu-button::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  .accueil .menu-button::before {box-shadow: 0 -7px currentColor, 0 7px currentColor;}
+  .accueil .menu-button::after {display: none;}
+  .accueil .menu-button[aria-expanded="true"]::before {box-shadow: none; transform: translate(-50%, -50%) rotate(45deg);}
+  .accueil .menu-button[aria-expanded="true"]::after {display: block; transform: translate(-50%, -50%) rotate(-45deg);}
+  .accueil .menu-button:focus-visible {outline-color: var(--purple);}
+  .accueil #primary.is-open {
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--mobile-header-height) - var(--booking-bar-height));
+    max-height: calc(100dvh - var(--mobile-header-height) - var(--booking-bar-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    justify-content: flex-start;
+    padding: .25rem var(--gutter) .85rem;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 18px #17161916;
+  }
+  html:has(.accueil) {
+    scroll-padding-top: 4.25rem;
+    scroll-padding-bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
+  }
+  .accueil .mobile-booking-bar {
+    display: flex;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 30;
+    justify-content: center;
+    padding: .6rem var(--gutter) calc(.6rem + env(safe-area-inset-bottom, 0px));
+    background: white;
+    border-top: 1px solid var(--line);
+  }
+  .accueil .mobile-booking-bar .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: min(100%, 28rem);
+    min-height: 3rem;
+    font-size: 1rem;
+    padding: .65rem 1rem;
+    text-align: center;
+  }
+  .accueil .opening-grid {grid-template-columns: 1fr; gap: 2rem; padding-top: 2.15rem;}
+  .accueil .opening h1 {font-size: clamp(3.05rem, 9.9vw, 5.1rem);}
+  .accueil .opening-intro {max-width: 47ch;}
+  .accueil .location {margin-bottom: 1.5rem;}
+  .accueil .diptych {width: min(100%, 28rem); grid-template-columns: 1fr 1fr; justify-self: end;}
+  .accueil .diptych a:nth-child(2) {margin-top: 2.55rem;}
+  .accueil .diptych img {aspect-ratio: 1 / 1.05; object-position: 50% 14%;}
+  .accueil .method-grid, .accueil .evidence-heading, .accueil .mission-finder, .accueil .resource-picks {grid-template-columns: 1fr; gap: 1.8rem;}
+  .accueil .display {font-size: clamp(3.2rem, 10.5vw, 5.7rem);}
+  .accueil .method-heading p {margin-top: 1.05rem;}
+  .accueil .method-steps li {padding-block: 1rem; grid-template-columns: 2.2rem 1fr;}
+  .accueil .cartes-cas {grid-template-columns: 1fr; gap: 1.8rem;}
+  .accueil .cas-carte {gap: .55rem;}
+  .accueil .evidence-heading {gap: 1rem;}
+  .accueil .mission-choices > li {grid-template-columns: 1fr; gap: .45rem;}
+  .accueil .finder-heading .reading-link {margin-top: 1rem;}
+  .accueil .resource-picks {gap: .35rem;}
+  .accueil .workbook .display {font-size: clamp(2.7rem, 9.5vw, 4.8rem);}
+  .cession .cession-hero {grid-template-columns: 1fr; row-gap: 1.35rem;}
+  .cession .cession-essential {max-width: 36rem;}
+  .cession .cession-toc-rail {position: static;}
+  .cession .cession-toc-rail > .spread {padding-block: .1rem 0;}
+  .cession .cession-toc {position: static; width: 100%;}
+  .cession .cession-toc ol {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .cession .cession-toc a {padding-inline: .5rem; grid-template-columns: 1.2rem minmax(0, 1fr); gap: .28rem;}
+  .cession .cession-layout {padding-inline-start: var(--gutter);}
+  .cession .cession-article {margin-inline: auto;}
+  .cession .cession-chapter .schema-phases {grid-template-columns: 1fr;}
+  .cession .cession-chapter .schema-phases .phase {padding: .95rem 0 .2rem;}
+  .cession .cession-toc a {min-height: 2.75rem; align-items: start;}
+  .cession .cession-toc ol {row-gap: .2rem;}
+  .cabinet-footer .footer-inner {grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 1.1rem;}
+  .cabinet-footer .footer-contact {grid-column: 1 / -1; border-top: 1px solid var(--footer-line); padding-top: 1.05rem;}
+
+}
+@media (max-width: 690px) {
+  .accueil .booking-panel {grid-template-columns: minmax(0, 1fr);}
+  .accueil .booking-calendar {width: min(100%, 23rem);}
+}
+@media (max-width: 480px) {
+  .cession .cession-tab-controls:not([hidden]) {display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 0;}
+  .cession .cession-tab-controls button {width: 100%;}
+  .cession .cession-tab-controls button:not(:last-child) {border-bottom: 1px solid #ded5e3;}
+  .cession .cession-article {font-size: 1.0625rem; line-height: 1.68;}
+  .cession .cession-chapter h2 {font-size: clamp(1.95rem, 7.8vw, 2.35rem);}
+  .cession .cession-chapter p + p {margin-top: 1.05rem;}
+  .cession .cession-number {width: 2rem; height: 2rem; margin-bottom: .8rem;}
+  .cabinet-footer .footer-inner {grid-template-columns: minmax(0, 1fr);}
+  .cabinet-footer nav ul {display: flex; flex-wrap: wrap; gap: .35rem 1rem;}
+  .cabinet-footer nav li + li {margin: 0;}
+}
+@media (max-width: 379px) {
+  .accueil .opening h1 {font-size: clamp(2.4rem, 13vw, 3rem);}
+  .cession .opening h1 {font-size: 2.7rem;}
+
+  .accueil .brand strong {font-size: 1.95rem;}
+  .accueil .brand > span {font-size: 1rem;}
+  .accueil .masthead {gap: .2rem; padding-inline: 1rem;}
+}
+@media print {
+  .accueil .mobile-booking-bar {display: none;}
+  .accueil {padding-bottom: 0;}
+  .accueil [data-tone="dark"] {background: white; color: black;}
+  .accueil [data-tone="dark"] :is(p, em, a), .accueil .method-steps li::before {color: black;}
+  .accueil .page-tone, .accueil [data-tone]::before {display: none;}
+}

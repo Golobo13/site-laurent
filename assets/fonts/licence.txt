@@ -1,0 +1,10 @@
+Polices du site LG Conseil
+
+TeX Gyre Heros (texte et titres) et TeX Gyre Schola (accents en italique)
+Auteurs : GUST e-foundry (B. Jackowski, J. M. Nowacki), d'après URW Nimbus Sans L et Century Schoolbook L.
+Source : https://www.gust.org.pl/projects/e-foundry/tex-gyre
+
+Licence : GUST Font License (GFL), instance de la LaTeX Project Public License (LPPL).
+https://www.gust.org.pl/projects/e-foundry/licenses
+Usage libre, y compris l'intégration sur un site web. Les fichiers sont les fichiers OpenType d'origine,
+convertis au format WOFF2 sans autre modification.
