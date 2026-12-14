@@ -1,0 +1,110 @@
+/* LG Conseil — shared, protected scroll effect. One real surface; no
+   semi-transparent per-section guards or fixed gradient seams. */
+@media (prefers-reduced-motion:no-preference) {
+  html:has(.accueil) {scroll-behavior:smooth;}
+  .accueil.with-motion #contenu {background:#fff;}
+  .accueil.with-motion #contenu>.page-tone {
+    display:block;position:fixed;inset:0;z-index:-1;background:#101012;
+    opacity:0;pointer-events:none;will-change:opacity;
+
+  }
+  .accueil.with-motion #contenu.scroll-linked-tone>.page-tone {
+    animation-name:lg-reading-tone;animation-duration:auto;
+    animation-timing-function:linear;animation-fill-mode:both;
+    animation-timeline:scroll(root block);
+  }
+  .accueil.with-motion #contenu.scroll-linked-tone.booking-journey>.page-tone {
+    animation:none;opacity:0;
+  }
+  .accueil.with-motion #contenu:not(:has(>.page-tone)) {background:var(--reading-background,#fff);}
+  .accueil.with-motion #contenu [data-tone] {
+    background:transparent;
+    color:var(--reading-ink,#171619);
+    --ink:var(--reading-ink);
+    --muted:var(--reading-muted);
+    --purple:var(--reading-accent);
+    --line:var(--reading-rule);
+    --chapter-rule:var(--reading-rule);
+    --chapter-accent:var(--reading-accent);
+    --chapter-muted:var(--reading-muted);
+    --violet-on-dark:var(--reading-accent);
+    --body-on-dark:var(--reading-muted);
+    --rule-on-dark:var(--reading-rule);
+    --soft:#f0e9f4;
+    --paper:#fff;
+    --chapter-panel:#f0e9f4;
+    --chapter-number:#58356b;
+    --chapter-number-ink:white;
+  }
+  .accueil.with-motion #contenu [data-tone="dark"] {
+    --soft:#241e2a;--paper:#1c1920;--chapter-panel:#231e29;
+    --chapter-number:#58356b;--chapter-number-ink:white;
+  }
+  .accueil.with-motion #contenu [data-tone]::before {content:none;}
+  .accueil.with-motion #contenu .crumb-separator {color:var(--reading-muted);}
+  /* Text and lines on transparent backgrounds follow the actual surface. */
+  .accueil.with-motion #contenu .method-heading em,
+  .accueil.with-motion #contenu .method-steps li::before,
+  .accueil.with-motion #contenu :is(.orbit-instruction,.orbit-panel-phase,.mission-bubble-panel h2,.reprise-question-conclusion,.reprise-questions h3) {
+    color:var(--reading-accent);
+  }
+  .accueil.with-motion #contenu :is(.method-heading p,.method-steps p) {color:var(--reading-muted);}
+  .accueil.with-motion #contenu :is(.method-steps li,.cas-carte,.mission-bubble-panes) {border-color:var(--reading-rule);}
+  .accueil.with-motion #contenu .orbit-lines {color:var(--reading-accent);}
+  .accueil.with-motion #contenu .orbit-tracer circle:first-child,
+  .accueil.with-motion #contenu .orbit-lines [data-orbit-spoke].is-current {stroke:var(--reading-accent);}
+  .accueil.with-motion #contenu .orbit-tracer circle:last-child {fill:var(--reading-accent);}
+  /* Fixed-content cards retain their original palette as the reading
+     surface moves underneath: white/lavender cards remain readable. */
+  .accueil.with-motion #contenu :is(.editorial-essential,.cession-essential,.booking-panel,.booking-calendar,.editorial-calculator .calcul,.coordonnees .bloc,.dashboard-instruments>div,.encadre,.editorial-sources,.related-panel) {
+    --ink:#171619;--muted:#48454a;--purple:#58356b;
+    --chapter-accent:#58356b;--chapter-muted:#48454a;--chapter-rule:#d5c6db;
+    --line:#d5c6db;--deep:#34203f;
+    color:#171619;
+  }
+  .accueil.with-motion #contenu [data-tone="dark"] :is(.encadre,.editorial-sources,.related-panel,.dashboard-instruments>div),
+  .accueil.with-motion #contenu :is(.mission-bubble,.creation-step-detail,.creation-advice,.editorial-calculator .resultat) {
+    --ink:#fff;--muted:#eee9ef;--purple:#dfc5f2;--chapter-accent:#dfc5f2;
+    --chapter-muted:#eee9ef;--chapter-rule:#716877;--line:#716877;
+    color:#fff;
+  }
+  .accueil.with-motion #contenu .mission-bubble {background:#201b25;}
+  .accueil.with-motion #contenu .mission-bubble:is(:hover,:focus-visible) {background:#302539;}
+  .accueil.with-motion #contenu [data-tone="light"] .pilotage-steps .creation-step-detail {
+    --ink:#21192a;--muted:#52475a;--purple:#58356b;--chapter-accent:#58356b;
+    --chapter-muted:#52475a;--chapter-rule:#d5c6db;color:#21192a;
+  }
+  .accueil.with-motion #contenu .cession-tab-controls button[aria-selected="true"] {background:#58356b;color:white;}
+  .accueil.with-motion #contenu .editorial-calculator .reading-link {color:var(--reading-accent);}
+  .accueil.with-motion #contenu .creation-step-instruction {color:var(--reading-accent);}
+}
+
+/* A transparent editorial note belongs to the reading surface, not to
+   the opaque cards. Keep its prose, sources and links readable at EVERY
+   intermediate tone, independently of the original band's theme. */
+@media(prefers-reduced-motion:no-preference){
+  .accueil.with-motion #contenu [data-tone] :is(.encadre,.editorial-sources,.creation-advice).reading-note {
+    --ink:var(--reading-ink);--muted:var(--reading-muted);--purple:var(--reading-accent);
+    --chapter-accent:var(--reading-accent);--chapter-muted:var(--reading-muted);--chapter-rule:var(--reading-rule);
+    color:var(--reading-ink);background:transparent!important;
+  }
+  .accueil.with-motion #contenu [data-tone] :is(.encadre,.editorial-sources,.creation-advice).reading-note :is(p,li,dd,span,small) {color:var(--reading-ink);}
+  .accueil.with-motion #contenu [data-tone] :is(.encadre,.editorial-sources,.creation-advice).reading-note :is(h2,h3,h4,strong,a:not(.button)) {color:var(--reading-accent);}
+}
+
+/* These elements have transparent surfaces and must never keep their
+   original light-band text colour while the shared background darkens. */
+@media(prefers-reduced-motion:no-preference) {
+  .accueil.with-motion #contenu [data-tone] .calculator-invitation {color:var(--reading-ink);}
+  .accueil.with-motion #contenu [data-tone] .calculator-invitation .calculator-label {color:var(--reading-accent);}
+  .accueil.with-motion #contenu [data-tone] .calculator-invitation p {color:var(--reading-ink);}
+  .accueil.with-motion #contenu [data-tone] .creation-loop {background:transparent;color:var(--reading-ink);}
+  .accueil.with-motion #contenu [data-tone] .creation-loop span {color:var(--reading-accent);}
+  /* Profile contact cards have a solid pale surface: their text is fixed. */
+  .accueil.with-motion #contenu .related-extras .bloc {
+    --ink:#171619;--purple:#58356b;--muted:#48454a;--chapter-accent:#58356b;
+    color:#171619;background:#f0e9f4;
+  }
+  .accueil.with-motion #contenu .related-extras .bloc :is(h3,p) {color:#171619;}
+  .accueil.with-motion #contenu .related-extras .bloc a:not(.button) {color:#58356b;}
+}

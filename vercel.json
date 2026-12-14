@@ -1,0 +1,41 @@
+{
+  "framework": null,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/coordonnees",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/rendez-vous",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/temoignages",
+      "destination": "/cas-clients/",
+      "statusCode": 301
+    },
+    {
+      "source": "/faq",
+      "destination": "/missions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/pourquoi-un-expert",
+      "destination": "/cabinet/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guides-pratiques",
+      "destination": "/ressources/",
+      "statusCode": 301
+    },
+    {
+      "source": "/publications",
+      "destination": "/ressources/",
+      "statusCode": 301
+    }
+  ]
+}
